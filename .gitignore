@@ -4,7 +4,5 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Generated dial binaries (build locally)
-output/*
-!output/README.md
-*.bin
+# Temporary extraction check folder only
+output/extracted_check/

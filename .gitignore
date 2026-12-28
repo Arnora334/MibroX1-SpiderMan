@@ -1,0 +1,10 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated dial binaries (build locally)
+output/*
+!output/README.md
+*.bin

@@ -548,7 +548,7 @@ def render_rotating_nyc_radar_strip(size: int = 116, frames: int = 12) -> Image.
     return strip
 
 
-def build_spidey_tracker_binary(*, animated: bool = True, anim_speed_div: int = 8) -> bytes:
+def build_spidey_tracker_binary(*, animated: bool = True, anim_speed_div: int = 5) -> bytes:
     """Assemble the complete Radar-First Spidey Tracker *_2_dial.bin watchface."""
     if not 1 <= anim_speed_div <= 255:
         raise ValueError("anim_speed_div must be 1..255 (0 risks divide-by-zero in firmware)")
@@ -795,8 +795,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--anim-speed-div",
         type=int,
-        default=8,
-        help="Animation tick divisor b3 (1..255, default 8 for smooth calm radar sweep).",
+        default=5,
+        help="Animation tick divisor b3 (1..255, default 5 for balanced radar sweep).",
     )
     return parser.parse_args()
 
@@ -824,7 +824,7 @@ def main() -> int:
         ]
         gif_path = args.out_dir / f"{stem}_preview.gif"
         gif_frames[0].save(
-            gif_path, save_all=True, append_images=gif_frames[1:], duration=240, loop=0
+            gif_path, save_all=True, append_images=gif_frames[1:], duration=150, loop=0
         )
         print(f"GIF:       {gif_path}")
 
